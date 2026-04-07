@@ -1,0 +1,27 @@
+To add sometinh in a repo file using yum repository Module--
+
+===========================================================================
+---
+- name: Create jindal.repo with local repositories
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Add AppStream repository
+      yum_repository:
+        name: AppStream
+        description: AppStream
+        baseurl: file:///mnt/packages/AppStream
+        gpgcheck: no
+        enabled: yes
+        file: jindal
+
+    - name: Add BaseOS repository
+      yum_repository:
+        name: BaseOS
+        description: BaseOS
+        baseurl: file:///mnt/packages/BaseOS
+        gpgcheck: no
+        enabled: yes
+        file: jindal
+==========================================================
